@@ -1,0 +1,12 @@
+[project]
+name = "code"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "torch>=2.6",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "wandb>=0.25.1",
+]
