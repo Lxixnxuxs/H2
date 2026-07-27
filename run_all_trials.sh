@@ -22,3 +22,9 @@ for seed in $(seq 1 15); do
   run_trial baseline 1 "$seed"
   run_trial small-init 0.01 "$seed"
 done
+
+final_output_dir="../../outputs/h2-grokking-init-scale"
+mkdir -p "$final_output_dir"
+cp experiment_results/analysis/aggregate_accuracy.png "$final_output_dir/"
+cp experiment_results/analysis/aggregate_loss.png "$final_output_dir/"
+cp experiment_results/analysis/aggregate_summary.json "$final_output_dir/"
