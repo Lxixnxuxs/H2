@@ -131,6 +131,14 @@ def plot(rows, path, title):
     plt.close(fig)
 
 
+def write_metrics(rows, path):
+    """Checkpoint measurements so a long CPU run remains inspectable."""
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def main(args):
     torch.set_num_threads(args.threads)
     torch.set_num_interop_threads(1)
@@ -162,9 +170,9 @@ def main(args):
                    "test_loss": test_loss, "train_accuracy": train_acc, "test_accuracy": test_acc,
                    "parameter_l2_norm": norm(model)}
             rows.append(row)
+            write_metrics(rows, out / "metrics.csv")
             print(json.dumps(row), flush=True)
-    with (out / "metrics.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=rows[0].keys()); writer.writeheader(); writer.writerows(rows)
+    write_metrics(rows, out / "metrics.csv")
     plot(rows, out / "curves.png", args.name)
     summary = {"name": args.name, "seed": args.seed, "init_scale": args.init_scale, "initial": initial,
                "final": rows[-1], "max_test_accuracy": max(r["test_accuracy"] for r in rows),
