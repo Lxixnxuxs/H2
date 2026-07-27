@@ -12,3 +12,4 @@ wheels/
 # Generated grokking experiments
 experiment_results/
 smoke_results/
+experiment_results_supervisor.log
