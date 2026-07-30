@@ -34,3 +34,9 @@ The process supervisor was interrupted while `baseline-seed-02` had only
 partial checkpoint data. That incomplete deterministic trial is restarted with
 the same fixed seed and unchanged configuration. Completed trials are never
 rerun or replaced.
+
+A later desktop-session reset interrupted `small-init-seed-02` after partial
+checkpoint data had been written. That incomplete deterministic trial will be
+archived and restarted with its same fixed seed and unchanged configuration
+when the separate scale-search trial has completed. This execution recovery
+does not change the protocol or any completed result.
